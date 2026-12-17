@@ -3,67 +3,259 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TRIO HDG Games</title>
+<title>TRIO HDG Games – Indie mobile games</title>
+<meta name="description" content="TRIO HDG Games makes small mobile games with big fun: Stallhold Tycoon, Emberhold: Zombie Siege, Spinshot and Perfect Fit.">
+<meta name="theme-color" content="#0a0b12">
+<link rel="icon" href="img/stallhold_icon.png">
 <style>
-  :root { --bg: #f6f7f9; --card: #ffffff; --text: #1d2330; --muted: #5d6675; --accent: #d6345a; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #12151b; --card: #1c2029; --text: #eef0f4; --muted: #9aa3b2; --accent: #ff5c7f; }
+  :root {
+    --bg: #0a0b12; --bg2: #11131e; --card: #151826; --line: #252a3d;
+    --text: #eef0f7; --muted: #9aa2b8;
+    --pink: #ff3d81; --violet: #8b5cff; --cyan: #22d3ee;
   }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
-  h1 { margin: 0 0 4px; font-size: 28px; }
-  .sub { color: var(--muted); margin: 0 0 32px; }
-  .card { background: var(--card); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
-  .card h2 { margin: 0 0 8px; font-size: 20px; }
-  .card p { margin: 0 0 12px; color: var(--muted); }
-  a { color: var(--accent); }
-  .links a { margin-right: 16px; }
-  footer { color: var(--muted); font-size: 14px; margin-top: 32px; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(10,11,18,.78); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-weight: 800; letter-spacing: .04em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo b { background: linear-gradient(90deg, var(--pink), var(--violet), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 12px var(--pink); }
+  .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .lang button { background: none; border: 0; color: var(--muted); font: 600 13px/1 system-ui, sans-serif; padding: 8px 14px; cursor: pointer; }
+  .lang button.on { background: var(--violet); color: #fff; }
+
+  .hero { position: relative; overflow: hidden; padding: 96px 0 72px; text-align: center; isolation: isolate; }
+  .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45; z-index: -1; }
+  .hero::before { width: 520px; height: 520px; background: var(--violet); top: -220px; left: -120px; }
+  .hero::after { width: 460px; height: 460px; background: var(--pink); bottom: -260px; right: -100px; }
+  .hero h1 { font-size: clamp(38px, 7vw, 72px); line-height: 1.05; margin: 0 0 18px; font-weight: 900; letter-spacing: -.02em; }
+  .hero h1 span { background: linear-gradient(90deg, var(--pink), var(--violet) 55%, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--muted); font-size: clamp(17px, 2.2vw, 20px); max-width: 620px; margin: 0 auto 32px; }
+  .cta { display: inline-block; text-decoration: none; font-weight: 700; padding: 14px 28px; border-radius: 999px; background: linear-gradient(90deg, var(--pink), var(--violet)); box-shadow: 0 8px 30px rgba(255,61,129,.35); transition: transform .15s; }
+  .cta:hover { transform: translateY(-2px); }
+  .stats { display: flex; justify-content: center; gap: 36px; margin-top: 48px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
+  .stats b { display: block; color: var(--text); font-size: 26px; }
+
+  .games { padding: 24px 0 40px; }
+  .section { font-size: 28px; margin: 0 0 28px; }
+  .game {
+    --acc: var(--violet);
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+    margin-bottom: 36px; transition: border-color .2s, box-shadow .2s;
+  }
+  .game:hover { border-color: color-mix(in srgb, var(--acc) 55%, var(--line)); box-shadow: 0 0 40px color-mix(in srgb, var(--acc) 22%, transparent); }
+  .cover { display: block; width: 100%; aspect-ratio: 1024 / 500; object-fit: cover; }
+  .body { padding: 22px 24px 26px; }
+  .head { display: flex; align-items: flex-end; gap: 16px; margin: -60px 0 16px; position: relative; }
+  .icon { width: 96px; height: 96px; border-radius: 24px; border: 3px solid var(--card); box-shadow: 0 6px 24px rgba(0,0,0,.5); background: var(--card); flex: none; }
+  .head > div { margin-bottom: -26px; }
+  .head h3 { margin: 0; font-size: 24px; line-height: 1.2; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--acc); border: 1px solid color-mix(in srgb, var(--acc) 50%, transparent); padding: 3px 10px; border-radius: 999px; }
+  .desc { color: var(--muted); margin: 34px 0 18px; max-width: 720px; }
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+  .shots img { height: 300px; width: auto; border-radius: 14px; border: 1px solid var(--line); scroll-snap-align: start; flex: none; background: var(--bg2); }
+  .shots img.land { height: 220px; }
+  .links { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 20px; }
+  .play {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700;
+    background: #000; border: 1px solid #555; border-radius: 12px; padding: 9px 18px 9px 14px; transition: transform .15s, border-color .15s;
+  }
+  .play:hover { transform: translateY(-2px); border-color: var(--acc); }
+  .play svg { width: 26px; height: 26px; flex: none; }
+  .play small { display: block; font-size: 10px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #ccc; line-height: 1.1; }
+  .play span { line-height: 1.15; font-size: 17px; }
+  .sub { color: var(--muted); font-size: 14px; text-decoration: none; border-bottom: 1px dashed var(--line); }
+  .sub:hover { color: var(--text); border-color: var(--acc); }
+
+  .stallhold  { --acc: #4ade80; }
+  .emberhold  { --acc: #ff8a3d; }
+  .spinshot   { --acc: #38bdf8; }
+  .perfectfit { --acc: #b794ff; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--text); }
+
+  @media (max-width: 640px) {
+    .hero { padding: 64px 0 48px; }
+    .body { padding: 18px 16px 22px; }
+    .icon { width: 76px; height: 76px; border-radius: 19px; }
+    .head { margin-top: -48px; gap: 12px; }
+    .head > div { margin-bottom: -30px; }
+    .head h3 { font-size: 19px; }
+    .shots img { height: 240px; }
+    .shots img.land { height: 160px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cta, .play, .game { transition: none; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>TRIO HDG Games</h1>
-  <p class="sub">Indie mobile games</p>
 
-  <div class="card">
-    <h2>Spinshot</h2>
-    <p>Tap to shoot, ride the recoil! A one-tap physics gun duel.</p>
-    <div class="links">
-      <a href="https://play.google.com/store/apps/details?id=com.triohdg.spinshot">Google Play</a>
-      <a href="https://sites.google.com/view/spinshot-privacy/ana-sayfa">Privacy policy</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><i class="dot"></i><b>TRIO HDG GAMES</b></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="tr">TR</button>
     </div>
   </div>
+</header>
 
-  <div class="card">
-    <h2>Stallhold Tycoon</h2>
-    <p>Hunt, process and sell at your own market stall. Hire workers, unlock new areas and grow your empire!</p>
-    <div class="links">
-      <a href="https://play.google.com/store/apps/details?id=com.stallhold.tycoon">Google Play</a>
-      <a href="https://sites.google.com/view/stallhold-privacy/ana-sayfa">Privacy policy</a>
-      <a href="https://sites.google.com/view/stallhold-privacy/data-deletion">Data deletion</a>
+<section class="hero">
+  <div class="wrap">
+    <h1 data-en="Small games.<br><span>Big fun.</span>" data-tr="Küçük oyunlar.<br><span>Bol eğlence.</span>">Small games.<br><span>Big fun.</span></h1>
+    <p data-en="We are an indie studio making colorful mobile games you can pick up anytime: tycoons, survival, arcade and puzzles."
+       data-tr="Her an açıp oynayabileceğin renkli mobil oyunlar yapan bağımsız bir stüdyoyuz: tycoon, hayatta kalma, arcade ve bulmaca.">We are an indie studio making colorful mobile games you can pick up anytime: tycoons, survival, arcade and puzzles.</p>
+    <a class="cta" href="#games" data-en="See our games" data-tr="Oyunlarımızı gör">See our games</a>
+    <div class="stats">
+      <div><b>4</b><span data-en="games on Google Play" data-tr="oyun Google Play'de">games on Google Play</span></div>
+      <div><b data-en="Free" data-tr="Ücretsiz">Free</b><span data-en="to play on Android" data-tr="Android'de oyna">to play on Android</span></div>
     </div>
   </div>
+</section>
 
-  <div class="card">
-    <h2>Emberhold: Zombie Siege</h2>
-    <p>Keep the campfire burning through the night. Zombies come for you and the fire!</p>
-    <div class="links">
-      <a href="https://play.google.com/store/apps/details?id=com.triohdg.emberhold">Google Play</a>
-      <a href="https://sites.google.com/view/emberhold-privacy/ana-sayfa">Privacy policy</a>
-    </div>
+<main class="games" id="games">
+  <div class="wrap">
+    <h2 class="section" data-en="Our games" data-tr="Oyunlarımız">Our games</h2>
+
+    <article class="game stallhold">
+      <img class="cover" src="img/stallhold_cover.jpg" alt="Stallhold Tycoon" width="1024" height="500">
+      <div class="body">
+        <div class="head">
+          <img class="icon" src="img/stallhold_icon.png" alt="" width="96" height="96">
+          <div>
+            <h3>Stallhold Tycoon</h3>
+            <div class="tags"><span class="tag">Tycoon</span><span class="tag">Idle</span></div>
+          </div>
+        </div>
+        <p class="desc" data-en="Hunt, process and sell at your own market stall. Hire workers, unlock new areas and grow your empire!"
+           data-tr="Kendi pazar tezgahında avla, işle ve sat. İşçi tut, yeni bölgeler aç ve imparatorluğunu büyüt!">Hunt, process and sell at your own market stall. Hire workers, unlock new areas and grow your empire!</p>
+        <div class="shots">
+          <img src="img/stallhold_1.jpg" alt="" loading="lazy" width="405" height="720">
+          <img src="img/stallhold_2.jpg" alt="" loading="lazy" width="405" height="720">
+          <img src="img/stallhold_3.jpg" alt="" loading="lazy" width="405" height="720">
+        </div>
+        <div class="links">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.stallhold.tycoon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.2 13.3 12l-9.7 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1 .6 1 1.6 0 2.2z"/><path fill="#ff3a44" d="m16.6 15.3-3.3-3.3-9.7 9.8c.4.2.9.2 1.4-.1z"/><path fill="#00f076" d="M16.6 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.7 9.8z"/></svg><span><small data-en="Get it on" data-tr="Hemen indir">Get it on</small>Google Play</span></a>
+          <a class="sub" href="https://sites.google.com/view/stallhold-privacy/ana-sayfa" data-en="Privacy policy" data-tr="Gizlilik politikası">Privacy policy</a>
+          <a class="sub" href="https://sites.google.com/view/stallhold-privacy/data-deletion" data-en="Data deletion" data-tr="Veri silme">Data deletion</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="game emberhold">
+      <img class="cover" src="img/emberhold_cover.jpg" alt="Emberhold: Zombie Siege" width="1024" height="500">
+      <div class="body">
+        <div class="head">
+          <img class="icon" src="img/emberhold_icon.png" alt="" width="96" height="96">
+          <div>
+            <h3>Emberhold: Zombie Siege</h3>
+            <div class="tags"><span class="tag">Survival</span><span class="tag">Action</span></div>
+          </div>
+        </div>
+        <p class="desc" data-en="Keep the campfire burning through the night. Zombies come for you and the fire!"
+           data-tr="Gece boyunca kamp ateşini yaşat. Zombiler hem sana hem ateşe geliyor!">Keep the campfire burning through the night. Zombies come for you and the fire!</p>
+        <div class="shots">
+          <img class="land" src="img/emberhold_1.jpg" alt="" loading="lazy" width="1080" height="608">
+          <img class="land" src="img/emberhold_2.jpg" alt="" loading="lazy" width="1080" height="608">
+        </div>
+        <div class="links">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.triohdg.emberhold"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.2 13.3 12l-9.7 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1 .6 1 1.6 0 2.2z"/><path fill="#ff3a44" d="m16.6 15.3-3.3-3.3-9.7 9.8c.4.2.9.2 1.4-.1z"/><path fill="#00f076" d="M16.6 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.7 9.8z"/></svg><span><small data-en="Get it on" data-tr="Hemen indir">Get it on</small>Google Play</span></a>
+          <a class="sub" href="https://sites.google.com/view/emberhold-privacy/ana-sayfa" data-en="Privacy policy" data-tr="Gizlilik politikası">Privacy policy</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="game spinshot">
+      <img class="cover" src="img/spinshot_cover.jpg" alt="Spinshot" width="1024" height="500">
+      <div class="body">
+        <div class="head">
+          <img class="icon" src="img/spinshot_icon.png" alt="" width="96" height="96">
+          <div>
+            <h3>Spinshot</h3>
+            <div class="tags"><span class="tag">Arcade</span><span class="tag" data-en="Physics" data-tr="Fizik">Physics</span></div>
+          </div>
+        </div>
+        <p class="desc" data-en="Tap to shoot, ride the recoil! A one-tap physics gun duel."
+           data-tr="Dokun, ateş et, geri tepmeyle uç! Tek dokunuşla oynanan fizik tabanlı silah düellosu.">Tap to shoot, ride the recoil! A one-tap physics gun duel.</p>
+        <div class="shots">
+          <img src="img/spinshot_1.jpg" alt="" loading="lazy" width="405" height="720">
+          <img src="img/spinshot_2.jpg" alt="" loading="lazy" width="405" height="720">
+          <img src="img/spinshot_3.jpg" alt="" loading="lazy" width="405" height="720">
+        </div>
+        <div class="links">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.triohdg.spinshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.2 13.3 12l-9.7 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1 .6 1 1.6 0 2.2z"/><path fill="#ff3a44" d="m16.6 15.3-3.3-3.3-9.7 9.8c.4.2.9.2 1.4-.1z"/><path fill="#00f076" d="M16.6 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.7 9.8z"/></svg><span><small data-en="Get it on" data-tr="Hemen indir">Get it on</small>Google Play</span></a>
+          <a class="sub" href="https://sites.google.com/view/spinshot-privacy/ana-sayfa" data-en="Privacy policy" data-tr="Gizlilik politikası">Privacy policy</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="game perfectfit">
+      <img class="cover" src="img/perfectfit_cover.jpg" alt="Perfect Fit: Block Puzzle" width="1024" height="500">
+      <div class="body">
+        <div class="head">
+          <img class="icon" src="img/perfectfit_icon.png" alt="" width="96" height="96">
+          <div>
+            <h3>Perfect Fit: Block Puzzle</h3>
+            <div class="tags"><span class="tag" data-en="Puzzle" data-tr="Bulmaca">Puzzle</span><span class="tag" data-en="Relaxing" data-tr="Rahatlatıcı">Relaxing</span></div>
+          </div>
+        </div>
+        <p class="desc" data-en="A relaxing, pastel block puzzle. Fit every piece perfectly into place."
+           data-tr="Rahatlatıcı, pastel tonlu bir blok bulmacası. Her parçayı tam yerine yerleştir.">A relaxing, pastel block puzzle. Fit every piece perfectly into place.</p>
+        <div class="shots">
+          <img src="img/perfectfit_1.jpg" alt="" loading="lazy" width="405" height="720">
+          <img src="img/perfectfit_2.jpg" alt="" loading="lazy" width="405" height="720">
+          <img src="img/perfectfit_3.jpg" alt="" loading="lazy" width="405" height="720">
+        </div>
+        <div class="links">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.triohdggames.perfectfit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.2 13.3 12l-9.7 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1 .6 1 1.6 0 2.2z"/><path fill="#ff3a44" d="m16.6 15.3-3.3-3.3-9.7 9.8c.4.2.9.2 1.4-.1z"/><path fill="#00f076" d="M16.6 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.7 9.8z"/></svg><span><small data-en="Get it on" data-tr="Hemen indir">Get it on</small>Google Play</span></a>
+          <a class="sub" href="https://sites.google.com/view/perfectfit-privacy/ana-sayfa" data-en="Privacy policy" data-tr="Gizlilik politikası">Privacy policy</a>
+        </div>
+      </div>
+    </article>
   </div>
-
-  <div class="card">
-    <h2>Perfect Fit: Block Puzzle</h2>
-    <p>A relaxing, pastel block puzzle. Fit every piece perfectly into place.</p>
-    <div class="links">
-      <a href="https://play.google.com/store/apps/details?id=com.triohdggames.perfectfit">Google Play</a>
-      <a href="https://sites.google.com/view/perfectfit-privacy/ana-sayfa">Privacy policy</a>
-    </div>
-  </div>
-
-  <footer>Contact: <a href="mailto:support.triohdggames@gmail.com">support.triohdggames@gmail.com</a></footer>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 TRIO HDG Games</div>
+    <div><span data-en="Contact:" data-tr="İletişim:">Contact:</span> <a href="mailto:support.triohdggames@gmail.com">support.triohdggames@gmail.com</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = "triohdg-lang";
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-" + lang + "]").forEach(function (el) {
+      el.innerHTML = el.getAttribute("data-" + lang);
+    });
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-set-lang") === lang);
+    });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var lang = saved || ((navigator.language || "en").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
+  apply(lang);
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var l = b.getAttribute("data-set-lang");
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+      apply(l);
+    });
+  });
+})();
+</script>
 </body>
 </html>
